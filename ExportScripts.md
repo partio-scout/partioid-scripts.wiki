@@ -1,18 +1,26 @@
-PartioID contains three export scripts that can be used to generate CSV files for Office 365 provisioning. These can be found from the `export-scripts` folder. The export scripts are following:
+Partioid-scripts contains three export scripts that can be used to generate CSV files for Office 365 provisioning and send the CSV files to the Office 365 system. These can be found from the `bin/o365` folder. The export scripts are following:
 
 * `export_new.sh`: exports new users that have been created after the previous run
 * `export_upd.sh`: exports updated users that have been updated after the previous run
 * `export_del.sh`: exports removed users that have been removed after the previous run
 
+There are also scripts for the automation of member data export. These scripts are following:
+
+* `o365-export-members`: calls all three export scripts (new, updated and deleted) sequentially  
+* `o365-export`: script that will run once a day. The script should be copied to the /etc/cron.daily directory
+
+The export scripts will transfer the generated output files to Office 365 system unless `-y` argument is set.
+
+* `ftps-url`: contains the FTPS URL where to transfer the output CSV files 
+* `ftps-user`: contains the FTPS credentials 
+* `mysql-extra.conf: contains the environment specific MySQL parameters 
+
+The environment specific configuration can be found under the /opt/partioid-scripts/etc directory. The configuration files related are following:
+ 
+
 Only users whose `upn` column is set are output by the scripts that output new and updated users. If users `upn` column value is unset, the user is assumed to be removed.
 
-In order to run the scripts, the `SIMPLESAML_PASSWORD` environment variable must be set:
-
-```
-export SIMPLESAML_PASSWORD=password
-```
-
-Data is output to following kind of files:
+Data is output to following kind of files under the /opt/partioid-scripts/var/o365-export-members directory:
 * New users: `Uudet_<timestamp>.csv`, e.g. `Uudet_20151214115122.csv`
 * Updated users: `Muokatut_<timestamp>.csv`, e.g. `Muokatut_20151214115124.csv`
 * Removed users: `Poistetut_<timestamp>.csv`, e.g. `Poistetut_20151214115127.csv`
