@@ -11,12 +11,11 @@ There are also scripts for the automation of member data export. These scripts a
 
 The export scripts will transfer the generated output files to Office 365 system unless `-y` argument is set.
 
+The environment specific configuration can be found under the /opt/partioid-scripts/etc directory. The configuration files related are following:
+
 * `ftps-url`: contains the FTPS URL where to transfer the output CSV files 
 * `ftps-user`: contains the FTPS credentials 
 * `mysql-extra.conf: contains the environment specific MySQL parameters 
-
-The environment specific configuration can be found under the /opt/partioid-scripts/etc directory. The configuration files related are following:
- 
 
 Only users whose `upn` column is set are output by the scripts that output new and updated users. If users `upn` column value is unset, the user is assumed to be removed.
 
