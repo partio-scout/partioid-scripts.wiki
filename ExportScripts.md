@@ -7,7 +7,7 @@ Partioid-scripts contains three export scripts that can be used to generate CSV 
 There are also scripts for the automation of member data export. These scripts are following:
 
 * `o365-export-members`: calls all three export scripts (new, updated and deleted) sequentially  
-* `o365-export`: script that will run once a day. The script should be copied to the /etc/cron.daily directory
+* `o365-export`: script that will run once a day. The script should be copied to the `/etc/cron.daily` directory
 
 The export scripts will transfer the generated output files to Office 365 system unless `-y` argument is set.
 
